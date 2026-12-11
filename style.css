@@ -1,0 +1,314 @@
+/* Vitrine Future Tech / FinRDC — feuille commune, sans dépendance externe. */
+
+:root {
+  --fond: #f6f8fa;
+  --surface: #ffffff;
+  --texte: #1c2733;
+  --texte-doux: #55626f;
+  --bordure: #dde3ea;
+  --future: #0e4c7a;
+  --future-clair: #e6eff7;
+  --or: #f2b233;
+  --finrdc: #176b5b;
+  --finrdc-clair: #e3f1ed;
+  --accent: var(--future);
+  --accent-clair: var(--future-clair);
+  --rayon: 16px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0f1720;
+    --surface: #17212c;
+    --texte: #e8edf2;
+    --texte-doux: #a9b6c3;
+    --bordure: #2a3744;
+    --future: #6fb1e6;
+    --future-clair: #1b3247;
+    --finrdc: #6fd3b4;
+    --finrdc-clair: #183a33;
+    color-scheme: dark;
+  }
+}
+
+.page-finrdc {
+  --accent: var(--finrdc);
+  --accent-clair: var(--finrdc-clair);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .bouton:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+}
+
+.contenu {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+}
+.lien-evitement:focus {
+  left: 16px;
+  top: 16px;
+  background: var(--surface);
+  padding: 8px 12px;
+  z-index: 10;
+}
+
+/* En-tête */
+
+.entete {
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete .contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  flex-wrap: wrap;
+}
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+}
+.marque img { width: 36px; height: 36px; border-radius: 9px; }
+.marque span { font-weight: 400; color: var(--texte-doux); }
+.navigation {
+  display: flex;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.navigation a {
+  color: var(--texte-doux);
+  text-decoration: none;
+  padding: 6px 0;
+}
+.navigation a:hover, .navigation a[aria-current="page"] { color: var(--accent); }
+
+/* Sections */
+
+.bandeau {
+  padding: 64px 0 56px;
+  background: linear-gradient(180deg, var(--accent-clair), var(--fond));
+}
+.bandeau .contenu {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.bandeau h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+.chapeau {
+  font-size: 19px;
+  color: var(--texte-doux);
+  margin: 0 0 28px;
+  max-width: 34em;
+}
+.surtitre {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+section { padding: 56px 0; }
+section h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.intro-section {
+  color: var(--texte-doux);
+  max-width: 40em;
+  margin: 0 0 32px;
+}
+
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+}
+.bouton-plein { background: var(--accent); color: #fff; }
+.bouton-vide { background: transparent; color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .bouton-plein { color: #0f1720; }
+}
+
+/* Cartes */
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 24px;
+}
+.carte h3 { margin: 0 0 8px; font-size: 20px; }
+.carte p { margin: 0; color: var(--texte-doux); }
+.carte-app {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.carte-app img { width: 72px; height: 72px; border-radius: 16px; }
+.carte-app .boutons { margin-top: 16px; }
+.etiquette {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-clair);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.liste-noms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.liste-noms li {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 600;
+}
+
+/* Captures FinRDC */
+
+.telephone {
+  justify-self: center;
+  width: min(300px, 80vw);
+  border-radius: 32px;
+  border: 8px solid #1c2733;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(14, 40, 60, .18);
+  background: #fff;
+}
+.galerie {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 260px);
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+}
+.galerie figure {
+  margin: 0;
+  scroll-snap-align: start;
+}
+.galerie img {
+  border-radius: 20px;
+  border: 1px solid var(--bordure);
+}
+.galerie figcaption {
+  font-size: 15px;
+  color: var(--texte-doux);
+  margin-top: 8px;
+}
+
+/* Texte long (politique) */
+
+.texte-long {
+  max-width: 46em;
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+.texte-long h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; }
+.texte-long h2 { font-size: 22px; margin-top: 36px; }
+.note {
+  background: var(--accent-clair);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+
+/* Contact et pied de page */
+
+.contact-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.contact-ligne a { font-weight: 600; word-break: break-word; }
+
+.pied {
+  border-top: 1px solid var(--bordure);
+  background: var(--surface);
+  padding: 28px 0;
+  font-size: 15px;
+  color: var(--texte-doux);
+}
+.pied .contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.pied a { color: var(--texte-doux); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .bandeau { padding: 40px 0; }
+  .bandeau .contenu { grid-template-columns: 1fr; gap: 32px; }
+  section { padding: 40px 0; }
+  .carte-app { grid-template-columns: 56px 1fr; gap: 14px; }
+  .carte-app img { width: 56px; height: 56px; border-radius: 12px; }
+  .boutons .bouton { flex: 1 1 auto; }
+}
