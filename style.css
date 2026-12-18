@@ -312,3 +312,23 @@ section h2 {
   .carte-app img { width: 56px; height: 56px; border-radius: 12px; }
   .boutons .bouton { flex: 1 1 auto; }
 }
+
+/* FTinda */
+
+.page-ftinda {
+  --accent: var(--future);
+  --accent-clair: var(--future-clair);
+}
+.logo-app {
+  justify-self: center;
+  width: min(240px, 60vw);
+  border-radius: 22%;
+  box-shadow: 0 24px 48px rgba(14, 40, 60, .22);
+}
+.telechargements .carte { display: flex; flex-direction: column; gap: 12px; }
+.telechargements .carte .bouton { align-self: flex-start; }
+.telechargements .meta { font-size: 15px; color: var(--texte-doux); }
+.telechargements ol { margin: 0; padding-left: 20px; color: var(--texte-doux); font-size: 15px; }
+.nouveautes h3 { font-size: 18px; margin: 20px 0 6px; }
+.nouveautes ul { margin: 0; padding-left: 20px; color: var(--texte-doux); }
+.nouveautes li { margin-bottom: 6px; }
