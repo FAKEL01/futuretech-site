@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation à un groupe FTinda</title>
+  <meta name="description" content="Rejoignez un groupe ou une chaîne sur FTinda, la messagerie de Future Tech.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../images/ftinda-logo-256.png" type="image/png">
+  <meta property="og:title" content="Invitation à un groupe FTinda">
+  <meta property="og:description" content="Touchez pour rejoindre le groupe avec FTinda.">
+  <meta property="og:image" content="https://www.futuretechsarl.com/images/ftinda-logo-256.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-ftinda">
+  <header class="entete">
+    <div class="contenu">
+      <a class="marque" href="./">
+        <img src="../images/ftinda-logo-256.png" alt="" width="36" height="36">
+        FTinda <span>par Future Tech</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Le nom du groupe et le code sont après le « # » de l'adresse : le
+       navigateur les garde pour lui, ce site ne les reçoit jamais. -->
+  <main id="contenu" class="contenu texte-long">
+    <h1 id="titre">Invitation à un groupe FTinda</h1>
+
+    <div id="valable" hidden>
+      <p id="de"></p>
+      <div class="boutons">
+        <a class="bouton bouton-plein" id="ouvrir" href="#">Ouvrir dans FTinda</a>
+        <button class="bouton bouton-vide" id="copier" type="button">Copier le lien</button>
+      </div>
+      <p id="etat" role="status"></p>
+      <h2>Rien ne s'ouvre ?</h2>
+      <ol>
+        <li><a href="./#telecharger">Installez FTinda</a> (version 1.25 ou plus), puis revenez sur cette page.</li>
+        <li>Ou copiez le lien, puis dans FTinda : « + » → « Adresse ou lien d'invitation », et collez-le.</li>
+      </ol>
+      <p class="note">
+        Vous rejoignez le groupe directement auprès de son administrateur :
+        vos deux appareils doivent pouvoir se joindre, par exemple sur le même
+        Wi-Fi. Sinon, FTinda garde votre demande et réessaie.
+      </p>
+    </div>
+
+    <div id="invalide">
+      <p>
+        Ce lien est incomplet ou abîmé. Demandez à l'administrateur du groupe
+        de vous l'envoyer de nouveau.
+      </p>
+      <p><a href="./">Découvrir FTinda</a></p>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="contenu">
+      <span>© 2026 Future SARL · FTinda est une application Future Tech</span>
+      <span><a href="confidentialite.html">Confidentialité</a> · <a href="../">Future Tech</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var lire = function () {
+      var q = new URLSearchParams(location.hash.slice(1));
+      var bon = /^[0-9a-f]{24}$/.test(q.get('g') || '') &&
+                /^[0-9a-f]{32}$/.test(q.get('t') || '') &&
+                /^[0-9a-f]{64}$/.test(q.get('fp') || '') && (q.get('n') || '').trim();
+      document.getElementById('valable').hidden = !bon;
+      document.getElementById('invalide').hidden = !!bon;
+      if (!bon) return;
+      var chaine = q.get('c') === '1';
+      // textContent : un nom de groupe piégé reste du texte.
+      document.getElementById('titre').textContent =
+        (chaine ? 'S\'abonner à « ' : 'Rejoindre « ') + q.get('n').trim() + ' »';
+      document.getElementById('de').textContent = q.get('a')
+        ? '« ' + q.get('a') + ' » vous invite sur FTinda.'
+        : 'Vous êtes invité sur FTinda.';
+      document.getElementById('ouvrir').href = 'ftinda://join?' + q.toString();
+    };
+    document.getElementById('copier').addEventListener('click', function () {
+      var dire = function (t) { document.getElementById('etat').textContent = t; };
+      if (!navigator.clipboard) { dire('Copiez l\'adresse de cette page.'); return; }
+      navigator.clipboard.writeText(location.href).then(
+        function () { dire('Lien copié.'); },
+        function () { dire('Copiez l\'adresse de cette page.'); });
+    });
+    window.addEventListener('hashchange', lire);
+    lire();
+  })();
+  </script>
+</body>
+</html>
