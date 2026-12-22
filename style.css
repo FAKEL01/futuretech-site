@@ -332,3 +332,13 @@ section h2 {
 .nouveautes h3 { font-size: 18px; margin: 20px 0 6px; }
 .nouveautes ul { margin: 0; padding-left: 20px; color: var(--texte-doux); }
 .nouveautes li { margin-bottom: 6px; }
+
+/* FinRDC : écrans d'ordinateur */
+
+[hidden] { display: none !important; }
+.ecrans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: 32px; }
+.ecrans figure { margin: 0; }
+.ecrans img { border-radius: 12px; border: 1px solid var(--bordure); }
+.ecrans figcaption { font-size: 15px; color: var(--texte-doux); margin-top: 8px; }
+.page-finrdc .note { margin-top: 20px; }
+.deux { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
