@@ -27,7 +27,7 @@
 
   <main id="contenu" class="contenu texte-long">
     <h1>Politique de confidentialité de FinRDC</h1>
-    <p class="note">Dernière mise à jour : 27 décembre 2026.</p>
+    <p class="note">Dernière mise à jour : 28 décembre 2026.</p>
 
     <p>
       FinRDC est éditée par Future Tech, marque de la société Future SARL
@@ -38,9 +38,10 @@
     <h2>Données que vous saisissez</h2>
     <p>
       Vos comptes, opérations, budgets, objectifs, crédits, biens, placements et
-      pièces jointes sont enregistrés <strong>uniquement sur votre appareil</strong>,
-      dans un fichier chiffré. Future SARL n'y a pas accès et ne les reçoit pas.
-      FinRDC ne demande pas de compte utilisateur.
+      pièces jointes sont enregistrés <strong>sur votre appareil</strong>, dans un
+      fichier chiffré. Ils n'en sortent pas, sauf si vous créez un compte FinRDC
+      pour synchroniser plusieurs appareils (voir plus bas) ou si vous exportez
+      vous-même un fichier. FinRDC fonctionne sans compte utilisateur.
     </p>
 
     <h2>Connexions à Internet</h2>
@@ -73,17 +74,42 @@
         comptage à tout moment. L'adresse IP n'est pas conservée et ces lignes
         sont effacées après 400 jours ;
       </li>
-      <li>la <strong>synchronisation entre appareils</strong>, en préparation : elle n'est pas encore ouverte, et cette page sera mise à jour avant.</li>
+      <li>la <strong>synchronisation entre appareils</strong>, seulement si vous créez un compte FinRDC (à partir de la version 1.76.0).</li>
     </ul>
     <p>
-      Aucune donnée de vos comptes, aucun montant ni aucun nom n'est envoyé à
-      ces services.
+      En dehors de la synchronisation, aucune donnée de vos comptes, aucun
+      montant ni aucun nom n'est envoyé à ces services.
+    </p>
+
+    <h2>Compte FinRDC et synchronisation (facultatif)</h2>
+    <p>
+      Si vous créez un compte, le serveur de Future SARL garde votre adresse
+      e-mail, un nom d'affichage tiré de cette adresse, une empreinte de votre
+      mot de passe, les dates de connexion, et une copie chiffrée de vos données
+      FinRDC. Le chiffrement se fait sur votre appareil. Le mot de passe et la
+      clé ne sont pas envoyés en clair : Future SARL ne peut pas lire vos
+      comptes ni vos montants. Choisissez un mot de passe long et difficile à
+      deviner, c'est lui qui protège cette copie.
+    </p>
+    <p>
+      L'adresse e-mail sert à vous connecter et à vous envoyer les codes de
+      vérification ou de changement de mot de passe. Elle n'est ni vendue ni
+      utilisée pour de la publicité. Le journal technique du serveur garde
+      l'adresse IP des connexions 90 jours au plus, pour la sécurité.
+    </p>
+    <p>
+      Le serveur est loué chez Hostinger et se trouve en France ; les e-mails
+      partent par OVHcloud. Pour supprimer votre compte et sa copie en ligne,
+      écrivez à <a href="mailto:futurefinrdc@gmail.com">futurefinrdc@gmail.com</a>
+      depuis l'adresse du compte. Les sauvegardes du serveur qui le contiennent
+      encore sont effacées après une quinzaine de jours.
     </p>
 
     <h2>Position (GPS)</h2>
     <p>
       Si vous l'autorisez, FinRDC enregistre la position d'une opération sur
-      votre appareil. Elle n'est jamais envoyée à Future SARL.
+      votre appareil. Avec la synchronisation, elle part seulement dans la copie
+      chiffrée, que Future SARL ne peut pas lire.
     </p>
 
     <h2>SMS, relevés et codes USSD</h2>
