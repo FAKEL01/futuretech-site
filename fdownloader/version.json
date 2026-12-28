@@ -1,0 +1,31 @@
+{
+  "version": "1.7.0",
+  "date": "2026-12-27",
+  "notes": [
+    "Mises à jour de FDownloader : l'application détecte les nouvelles versions et propose de les installer.",
+    "Les nouveautés de chaque version s'affichent avant la mise à jour ; vous pouvez la reporter ou l'ignorer.",
+    "Paramètres : bouton « Rechercher une mise à jour » et réglage pour arrêter la recherche automatique."
+  ],
+  "files": {
+    "windows": {
+      "url": "https://github.com/FAKEL01/FDownloader-site/releases/download/v1.7.0/FDownloader-Setup-1.7.0.exe",
+      "sha256": "cb72a992208399d085228b45b37f0f3d8fc7fb33583671f576a2967ff654bb28",
+      "size": 161152939
+    },
+    "android-arm64-v8a": {
+      "url": "https://github.com/FAKEL01/FDownloader-site/releases/download/v1.7.0/FDownloader-1.7.0-arm64-v8a.apk",
+      "sha256": "aa510a854dc4f7ff61c5e0cfcd0332e1bfabe0ca9f7c89751ad97d0279de301c",
+      "size": 91802259
+    },
+    "android-armeabi-v7a": {
+      "url": "https://github.com/FAKEL01/FDownloader-site/releases/download/v1.7.0/FDownloader-1.7.0-armeabi-v7a.apk",
+      "sha256": "873fd99ea2aca96f21edd8bf1d05ed2c5b6b195f6e6338951a63310b4e1f34a0",
+      "size": 84633513
+    },
+    "android-universal": {
+      "url": "https://github.com/FAKEL01/FDownloader-site/releases/download/v1.7.0/FDownloader-1.7.0-universal.apk",
+      "sha256": "264b4403d62a1b810ec2f2e03139dcc02133e998be8fa62ac03a5a6ba81efe37",
+      "size": 252263726
+    }
+  }
+}
