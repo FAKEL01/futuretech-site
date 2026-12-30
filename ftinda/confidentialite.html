@@ -27,7 +27,7 @@
 
   <main id="contenu" class="contenu texte-long">
     <h1>Politique de confidentialité de FTinda</h1>
-    <p class="note">Dernière mise à jour : 27 décembre 2026.</p>
+    <p class="note">Dernière mise à jour : 30 décembre 2026.</p>
 
     <p>
       FTinda est éditée par Future Tech, marque de la société Future SARL
@@ -38,7 +38,7 @@
     <h2>Sur votre appareil</h2>
     <p>
       Vos discussions, fichiers, contacts, statuts, appels et réglages sont
-      enregistrés sur votre appareil. FTinda n'a ni compte à créer, ni
+      enregistrés sur votre appareil. FTinda n'a ni compte obligatoire, ni
       publicité, ni outil de mesure d'audience. Future SARL ne reçoit pas le
       contenu de vos échanges.
     </p>
@@ -58,21 +58,55 @@
       votre réseau. Dans ce cas :
     </p>
     <ul>
-      <li>votre numéro est vérifié par un code envoyé par SMS, puis gardé
-        sur le relais uniquement sous forme d'empreinte, jamais en clair ;</li>
+      <li>votre numéro est vérifié par un code envoyé par SMS (voir
+        ci-dessous), puis gardé sur le relais uniquement sous forme
+        d'empreinte, jamais en clair ;</li>
+      <li>le relais garde aussi l'identifiant et les clés publiques de votre
+        appareil, la date d'inscription, votre choix « Trouvable par mon
+        numéro » et, si vous en avez mis un, votre code PIN sous forme
+        d'empreinte ;</li>
       <li>les messages et fichiers sont chiffrés sur votre appareil pour leur
         seul destinataire : le relais ne peut pas les lire et n'enregistre pas
         qui les a envoyés ;</li>
       <li>un message attend sur le relais que son destinataire le relève,
         30 jours au plus, puis il est effacé ;</li>
-      <li>le relais ne garde ni mot de passe, ni journal des connexions ou des
-        adresses IP.</li>
+      <li>le relais ne tient aucun journal des connexions ou des adresses IP.
+        Pour bloquer les abus, il retient certaines adresses IP en mémoire,
+        environ un jour, sans les enregistrer.</li>
     </ul>
+    <p>
+      Le relais fonctionne sur un serveur loué à Hostinger, situé en France.
+    </p>
     <p>
       Vous pouvez désactiver « Trouvable par mon numéro » pour que seuls vos
       contacts existants puissent vous écrire. Sans compte FTinda, aucun de
       vos messages ne passe par le relais ; seule la consultation de Market
       l'interroge.
+    </p>
+
+    <h2>Code de vérification par SMS</h2>
+    <p>
+      Le code est créé, envoyé et vérifié par Prelude (société Ding Negoce SAS,
+      Paris, France), que Future SARL a choisie pour ce service.
+    </p>
+    <ul>
+      <li>Le relais transmet à Prelude votre numéro de téléphone et le code que
+        vous saisissez. Il ne lui transmet ni votre nom, ni votre adresse IP,
+        ni vos contacts, ni vos messages.</li>
+      <li>Prelude fait parvenir le SMS par des opérateurs de télécommunication,
+        qui voient donc aussi votre numéro.</li>
+      <li>Future SARL peut voir dans son espace Prelude les numéros qui ont
+        demandé un code, avec la date et le résultat de l'envoi. Elle ne s'en
+        sert que pour régler un problème d'envoi, repérer les abus et suivre
+        le coût des SMS.</li>
+      <li>Prelude indique héberger ces données dans l'Union européenne ;
+        certains de ses prestataires peuvent se trouver ailleurs. Elle les
+        utilise aussi pour lutter contre la fraude, et les conserve selon sa
+        <a href="https://prelude.so/privacy" rel="noopener">politique de
+        confidentialité</a> (en anglais).</li>
+    </ul>
+    <p>
+      Si vous ne demandez pas de code, rien n'est transmis à Prelude.
     </p>
 
     <h2>Market</h2>
@@ -131,18 +165,41 @@
       jour.
     </p>
 
-    <h2>Sauvegarde</h2>
+    <h2>Votre sauvegarde</h2>
     <p>
       La sauvegarde pour changer d'appareil est chiffrée par un mot de passe
       que vous choisissez. Elle reste là où vous la rangez ; Future SARL n'en
       reçoit pas de copie.
     </p>
 
+    <h2>Copies de secours du relais</h2>
+    <p>
+      Pour pouvoir remettre le relais en marche après une panne, Future SARL
+      en fait une copie chaque nuit. Elle contient les comptes du relais
+      et les annonces de Market, mais pas les messages en attente.
+    </p>
+    <ul>
+      <li>La copie est chiffrée. La clé qui permet de l'ouvrir n'est pas sur le
+        serveur : seule Future SARL la détient.</li>
+      <li>Elle est gardée environ deux semaines sur le serveur et environ un
+        mois sur un ordinateur de Future SARL. Les cinq copies les plus
+        récentes y restent toujours, même si les sauvegardes
+        s'interrompent.</li>
+    </ul>
+
     <h2>Effacer vos données</h2>
     <p>
-      Désinstaller FTinda efface ses données de l'appareil. Pour retirer votre
-      numéro du relais : Réglages → Compte FTinda → « Retirer mon numéro ». Le
-      relais efface alors votre compte et les messages en attente.
+      Désinstaller FTinda efface ses données de l'appareil, mais pas votre
+      compte sur le relais. Pour l'effacer, faites d'abord : Réglages → Compte
+      FTinda → « Retirer mon numéro ». Le relais efface alors votre compte, vos
+      annonces et les messages en attente.
+    </p>
+    <p>
+      Votre compte reste dans les copies de secours déjà faites, jusqu'à ce
+      qu'elles soient effacées à leur tour. Retirer votre numéro n'efface pas
+      ce que Prelude a enregistré. Pour toute demande sur vos données, y
+      compris celles-ci, écrivez à
+      <a href="mailto:futurefinrdc@gmail.com">futurefinrdc@gmail.com</a>.
     </p>
 
     <h2>Changements</h2>
